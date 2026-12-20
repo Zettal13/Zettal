@@ -22,7 +22,7 @@ export default function Register() {
     setLoading(true);
     try {
       await loginWithGoogle(credentialResponse.credential);
-      navigate('/browse');
+      navigate('/dashboard');
     } catch (err) {
       setError(err.response?.data?.error || 'Google login failed');
     } finally {
@@ -50,9 +50,9 @@ export default function Register() {
 
     setLoading(true);
     try {
-      const res = await registerUser({ ...form, skillsOffered: skills });
+      const res = await registerUser({ ...form, skillsOffered: skills.map(name=>({name})) });
       login(res.data.token, res.data.user);
-      navigate('/browse');
+      navigate('/dashboard');
     } catch (err) {
       setError(err.response?.data?.error || 'Registration failed');
     } finally {
@@ -74,7 +74,7 @@ export default function Register() {
             <div className="w-10 h-10 rounded-xl bg-primary-600 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
               <Zap size={20} className="text-white" />
             </div>
-            <span className="text-white text-2xl font-extrabold tracking-tight">SkillSwap</span>
+            <span className="text-white text-2xl font-extrabold tracking-tight">Zettal</span>
           </Link>
           <h2 className="text-white text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight mb-6">
             Join thousands of skill swappers.
@@ -98,7 +98,7 @@ export default function Register() {
             <div className="w-8 h-8 rounded-lg bg-primary-600 flex items-center justify-center shadow-sm">
               <Zap size={16} className="text-white" />
             </div>
-            <span className="text-xl font-extrabold text-slate-900 tracking-tight">SkillSwap</span>
+            <span className="text-xl font-extrabold text-slate-900 tracking-tight">Zettal</span>
           </Link>
 
           <div className="mb-8">
@@ -218,7 +218,7 @@ export default function Register() {
             </button>
           </form>
 
-          <div className="mt-8 flex items-center gap-4">
+          {import.meta.env.VITE_GOOGLE_CLIENT_ID && <><div className="mt-8 flex items-center gap-4">
             <div className="flex-1 h-px bg-slate-200" />
             <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Or sign up with</p>
             <div className="flex-1 h-px bg-slate-200" />
@@ -234,7 +234,7 @@ export default function Register() {
               theme="outline"
               text="continue_with"
             />
-          </div>
+          </div></>}
 
           <p className="mt-8 text-center text-xs font-medium text-slate-400">
             By signing up, you agree to our Terms of Service.
